@@ -7,9 +7,7 @@ let
       url =
         "https://github.com/nix-community/impermanence/archive/master.tar.gz";
     };
-    nixowos = import (builtins.fetchGit {
-        url = "https://github.com/yunfachi/nixowos";
-    });
+    nixowos = "${builtins.fetchGit { url = "https://github.com/yunfachi/nixowos"; }}/nixos";
 in
 {
     _module = {
@@ -30,7 +28,7 @@ in
         };
     };
     imports = [
-        nixowos.nixosModules.default
+        nixowos
         "${impermanence}/nixos.nix"
         ./hardware-configuration.nix
         ../common/configuration-desktop.nix
