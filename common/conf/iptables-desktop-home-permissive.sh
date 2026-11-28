@@ -273,9 +273,9 @@ $IP4T -P OUTPUT ACCEPT
 $IP6T -P OUTPUT ACCEPT
 
 # Block harmful hosts
-# $IP4T -A OUTPUT -p tcp --dport 443 -d 192.0.64.0/18 -j DROP # tum
-$IP4T -A OUTPUT -p tcp --dport 443 -d 162.159.140.229 -j DROP # twtx's cloudflare
-$IP4T -A OUTPUT -p tcp --dport 443 -d 172.66.0.227 -j DROP # twtx's cloudflare
+# $IP4T -A OUTPUT -p tcp --dport 443 -d 192.0.64.0/18 -j DROP # tum0
+# $IP4T -A OUTPUT -p tcp --dport 443 -d 162.159.140.229 -j DROP # twtx's cloudflare
+# $IP4T -A OUTPUT -p tcp --dport 443 -d 172.66.0.227 -j DROP # twtx's cloudflare
 
 # Mwahahaha
 $HERE/../private/net/secret-firewall-entries.sh
