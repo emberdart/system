@@ -11,7 +11,7 @@ with pkgs; [
     kitty
     lexend
     linux-exploit-suggester
-    linux-wallpaperengine
+    # linux-wallpaperengine # failed once rusty
     nerd-fonts.space-mono
     # nerd-fonts.STUFFGOESHERE
     rpi-imager
