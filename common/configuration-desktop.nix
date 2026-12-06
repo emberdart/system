@@ -5,6 +5,7 @@
   imports =
     [
       ./configuration-common.nix
+      (fetchTarball "https://github.com/musnix/musnix/tarball/master")
       ./environment.nix
       ./hardware.nix
       ./networking.nix
@@ -14,6 +15,12 @@
       ./systemd.nix
       ./users/ember/home.nix
     ];
+  
+  musnix = {
+    enable = true;
+    rtcqs.enable = true;
+    kernel.packages = pkgs.linuxPackages_latest;
+  };
   
   # Don't do this for servers!
   #specialisation.testing.configuration = {
@@ -25,7 +32,32 @@
   # };
 
   # specialisation.musl.configuration = {
-  #   system = "x86_64-linux-musl";
+  #   nixpkgs.hostPlatform = {
+  #     system = "x86_64-linux";
+  #     config = "x86_64-unknown-linux-musl";
+  #   };
+  #   nixpkgs.buildPlatform = {
+  #     system = "x86_64-linux";
+  #     config = "x86_64-unknown-linux-gnu";
+  #   };
+  #   hardware.graphics.enable32Bit = lib.mkForce false;
+  #   hardware.nvidia = lib.mkForce {};
+  #   home-manager = {
+  #     users = {
+  #       ember = {
+  #         i18n = {
+  #           glibcLocales = pkgs.glibcLocales.override {
+  #             allLocales = false;
+  #             locales = [ "en_GB.UTF-8/UTF-8" ];
+  #           };
+  #         };
+  #       };
+  #     };
+  #   };
+  #   programs.gamemode = {
+  #     enable = lib.mkForce false;
+  #   };
+  #   services.xserver.videoDrivers = lib.mkForce ["vesa"];
   # };
 
   # specialisation.server-mode.configuration = {
