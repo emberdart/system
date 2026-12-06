@@ -50,10 +50,12 @@ with pkgs; [
     fractal
 ] ++ (if builtins.currentSystem == "x86_64-linux" then [
     betterdiscordctl
-    (discord.override {
+    discord
+    # (discord.override {
         # withOpenASAR = true;
-        nss = pkgs.nss_latest;
-    })
+        # nss = pkgs.nss_latest;
+        # withVencord = true;
+    # })
     discordchatexporter-cli
     discordchatexporter-desktop
     # matrix-appservice-discord # uses old node
@@ -62,10 +64,10 @@ with pkgs; [
     # slack
     # skypeforlinux
     teams-for-linux
-    vencord
-    vencord-web-extension
-    webcord
-    webcord-vencord
+    # vencord
+    # vencord-web-extension
+    # webcord # old electron
+    # webcord-vencord
     # vesktop # pnpm vulnerable
     # zoom-us
 ] else [
