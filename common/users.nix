@@ -12,7 +12,7 @@ in
 {
     users = {
         # Don't allow mutation of users outside of the config.
-        mutableUsers = false;
+        # mutableUsers = true;
     
         # Set a root password, consider using
         # initialHashedPassword instead.
@@ -34,6 +34,7 @@ in
                 isNormalUser = true;
                 extraGroups = [
                     "adbusers"
+                    "audio"
                     "dialout"
                     "docker"
                     "jackaudio"
@@ -53,6 +54,20 @@ in
                 linger = true;
                 homeMode = "755";
             };
+            # rina = {
+            #     createHome = true;
+            #     description = "Rina Waterfield";
+            #     isNormalUser = true;
+            #     extraGroups = [
+            #         "dialout"
+            #         "jackaudio"
+            #         "lp"
+            #         "networkmanager"
+            #         "plugdev"
+            #         "scanner"
+            #     ];
+            #     linger = true;
+            # };
         };
     };
 }
