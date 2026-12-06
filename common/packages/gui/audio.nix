@@ -12,6 +12,7 @@ with pkgs;
     clementine
     crosspipe
     csa
+    easyeffects
     faust2ladspa
     # fluida-lv2
     fluidsynth
@@ -24,6 +25,7 @@ with pkgs;
     # ingen # build failed with raul-unstable
     # jack_rack # won't build
     # kapitonov-plugins-pack # loads of weird errors
+    lyrebird
     mt32emu-qt
     # nova-filters # includes jack-rack?
     pavucontrol
