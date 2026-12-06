@@ -7,6 +7,7 @@ let pkgs-x86_64 = import <nixos> {
     };
 in
 with pkgs; [
+    bluefish
     cool-retro-term
     # android-tools # build failure at fipsmodule
     circup
@@ -14,12 +15,13 @@ with pkgs; [
     gnucap
     # horizon-eda
     kdePackages.kate
+    kdePackages.kdevelop
     # librepcb # lots of missing packages
     logisim
     logisim-evolution
     neovim-qt
     ngspice
-    pcb
+    # pcb # unmaintained
     # python314Packages.cirq-web # presumably dependent on core
     # python314Packages.cirq-rigetti # failing tests, no binary???
     # python314Packages.cirq-pasqal # presumably dependent on core
@@ -35,7 +37,7 @@ with pkgs; [
     # x11docker
     # xcircuit # no longer builds
 ] ++ (if builtins.currentSystem == "x86_64-linux" then [
-    # androidStudioPackages.canary # dependent on android-tools?
+    androidStudioPackages.canary # dependent on android-tools?
     # xyce # broken on aarch64
     # xyce-parallel
 ] else [
