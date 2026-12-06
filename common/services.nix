@@ -3,11 +3,14 @@ let
   # needs /persist, see: https://github.com/nix-community/impermanence/issues/87
   rootDir = "${homeDirectory}/code/mine/nix/system";
   haskellSites = "${homeDirectory}/code/mine/haskell";
-  roqHome = "${homeDirectory}/code/work/roqqett";
   websites = "${haskellSites}/websites/.sites";
   keyId = "0240A2F45637C90C";
 in {
   services = {
+    # flatpak = {
+    #   enable = true;
+    # };
+
     cron = {
       enable = true;
       # mailto = "cron@${domain}";
@@ -37,16 +40,32 @@ in {
       ];
     };
 
-    octoprint = {
+    # currently unneeded and also sf broken today
+    # octoprint = {
+    #   enable = true;
+    #   plugins = plugins: with plugins; [ themeify stlviewer ];
+    # };
+
+    locate = {
       enable = true;
-      plugins = plugins: with plugins; [ themeify stlviewer ];
+      pruneNames = [ ".bzr" ".cache" ".git" ".hg" ".svn" ];
+      prunePaths = [
+        "/tmp"
+        "/var/tmp"
+        "/var/cache"
+        "/var/lock"
+        "/var/run"
+        "/var/spool"
+        "/nix/store"
+        "/nix/var/log/nix"
+      ];
     };
 
     supergfxd = if isDesktop then {
       enable = true;
       settings = {
         vfio_enable = "true";
-        hotplug_type = "asus";
+        hotplug_type = "std";
       };
     } else {};
 
@@ -63,9 +82,9 @@ in {
     # This seems to be quite fucky sometimes. Just run `sudo envfs /bin; sudo envfs /usr/bin` if you get issues with transport endpoint.
     # envfs.enable = true;
 
-    freenet = {
-      # enable = true;
-    };
+    # freenet = {
+    #   enable = true;
+    # };
 
     fwupd = {
       enable = true;
@@ -77,7 +96,7 @@ in {
       discovery = true;
     };
 
-    vscode-server.enable = true;
+    # vscode-server.enable = true;
 
     # dropped - https://github.com/NixOS/nixpkgs/issues/465407
     # preload.enable = true;
@@ -146,14 +165,14 @@ in {
     # i2p = {
     #   enable = true;
     # };
-  # 
+# 
     # i2pd = {
     #   enable = true;
-  # 
+# 
     #   websocket = {
     #     enable = true;
     #   };
-  # 
+# 
     #   proto = {
     #     i2pControl = {
     #       enable = true;
@@ -171,11 +190,11 @@ in {
     #       enable = true;
     #     };
     #   };
-  # 
+# 
     #   ntcp2 = {
     #     enable = true;
     #   };
-  # 
+# 
     #   upnp = {
     #     enable = true;
     #   };
@@ -220,6 +239,7 @@ in {
     };
 
     # zeronet = {
+    #   package = pkgs.zeronet-conservancy;
     #   enable = true;
     #   torAlways = true;
     # };
@@ -230,10 +250,10 @@ in {
     #   mailTo = "logcheck@${domain}";
     # };
 
-    nix-serve = if isDesktop then {} else {
-      enable = true;
-      secretKeyFile = "/var/cache-priv-key.pem";
-    };
+    # nix-serve = if isDesktop then {} else {
+    #   enable = true;
+    #   secretKeyFile = "/var/cache-priv-key.pem";
+    # };
 
     logind = {
       settings = {
@@ -249,11 +269,11 @@ in {
       enable = true;
     };
 
-    desktopManager = if isDesktop then {
+    desktopManager = {
       plasma6 = {
-        enable = true;
+        enable = isDesktop;
       };
-    } else {};
+    };
 
     displayManager = if isDesktop then {
       sddm = {
@@ -279,7 +299,6 @@ in {
       #  enable = true;
       #}
     } else {};
-
 
     libinput = {
       enable = isDesktop;
@@ -369,7 +388,7 @@ in {
     #    haskellPackages.xmonad-contrib
     #    haskellPackages.monad-logger
     #  ];
-    #  haskellPackages = pkgs.haskell.packages.ghc914;
+    #  haskellPackages = pkgs.haskell.packages.ghc9142;
     #};
 
     # Enable touchpad support (enabled default in most desktopManager).
@@ -529,68 +548,6 @@ in {
         #   forceSSL = true;
         #   useACMEHost = "${hostname}.${if isDesktop then "home." else ""}${domain}"; # security.acme.certs
         #   # enableACME = true;
-        # };
-        #"dev.localhost" = {
-        #  # http3 = true;
-        #  forceSSL = true;
-        #  sslCertificate = "${roqHome}/roqqett-web-api/certs/dev-localhost-cert.pem";
-        #  sslCertificateKey = "${roqHome}/roqqett-web-api/certs/dev-localhost-key.pem";
-        #  serverAliases = [];
-        #  extraConfig = ''
-        #    error_page 502 /502.html;
-        #  '';
-        #  locations = {
-        #    "/" = {
-        #      proxyPass = "http://localhost:5000/";
-        #      proxyWebsockets = true;
-        #    };
-        #    "/502.html" = {
-        #      root = "${roqHome}/Data/static/";
-        #    };
-        #  };
-        #};
-        # "roqqett.${domain}" = {
-        #   # http3 = true;
-        #   forceSSL = true;
-        #   # enableACME = true;
-        #   useACMEHost = "${hostname}.${if isDesktop then "home." else ""}${domain}"; # security.acme.certs
-        #   serverAliases = [
-        #     "roqqett.home.${domain}"
-        #     # "roqqett.dandart.uk"
-        #   ];
-        #   extraConfig = ''
-        #     error_page 502 /502.html;
-        #   '';
-        #   locations = {
-        #     "/" = {
-        #       proxyPass = "http://localhost:5000/";
-        #       proxyWebsockets = true;
-        #     };
-        #     "/502.html" = {
-        #       root = "${roqHome}/Data/static/";
-        #     };
-        #   };
-        # };
-        # "roq-wp.${domain}" = {
-        #   # http3 = true;
-        #   forceSSL = true;
-        #   # enableACME = true;
-        #   useACMEHost = "${hostname}.${if isDesktop then "home." else ""}${domain}"; # security.acme.certs
-        #   # serverAliases = [
-        #   #   "roq-wp.dandart.uk"
-        #   # ];
-        #   extraConfig = ''
-        #     error_page 502 /502.html;
-        #   '';
-        #   locations = {
-        #     "/" = {
-        #       proxyPass = "http://localhost:5600/";
-        #       proxyWebsockets = true;
-        #     };
-        #     "/502.html" = {
-        #       root = "${roqHome}/Data/static/";
-        #     };
-        #   };
         # };
         "dev.${domain}" = {
           forceSSL = true;
@@ -890,6 +847,88 @@ in {
           ];
           locations = {
             "/" = {
+              root = "${haskellSites}/jobfinder/src/landing/build/dev";
+              # root = "${haskellSites}/jobfinder/src/landing/dist-newstyle/build/javascript-ghcjs/ghc-9.12.2/ui-0.2.0.0/x/ui-dev/build/ui-dev/ui-dev.jsexe";
+              proxyWebsockets = true;
+            };
+          };
+        };
+        "dev.jobfinder.jolharg.localhost" = {
+          extraConfig = ''
+            error_page 404 /index.html;
+          '';
+          listenAddresses = [
+            "127.0.0.1"
+            "[::1]"
+          ];
+          locations = {
+            "/" = {
+              root = "${haskellSites}/jobfinder/src/landing/build/dev";
+              # root = "${haskellSites}/jobfinder/src/landing/dist-newstyle/build/javascript-ghcjs/ghc-9.12.2/ui-0.2.0.0/x/ui-dev/build/ui-dev/ui-dev.jsexe";
+              proxyWebsockets = true;
+            };
+          };
+        };
+        "jobfinder.jolharg.com" = {
+          # http3 = true;
+          forceSSL = true;
+          # enableACME = true;
+          useACMEHost = "${hostname}.${if isDesktop then "home." else ""}${domain}"; # security.acme.certs
+          serverAliases = [];
+          # htaccess?
+          extraConfig = ''
+            error_page 404 /index.html;
+          '';
+          listenAddresses = [
+            "127.0.0.1"
+            "[::1]"
+            "[${localIPv6}]"
+            # "[${globalIPv6}]"
+            "[::]"
+          ];
+          locations = {
+            "/" = {
+              root = "${haskellSites}/jobfinder/src/landing/build/prod";
+              # root = "${haskellSites}/jobfinder/src/landing/dist-newstyle/build/javascript-ghcjs/ghc-9.12.2/ui-0.2.0.0/x/ui/build/ui/ui.jsexe";
+              proxyWebsockets = true;
+            };
+          };
+        };
+        "jobfinder.jolharg.localhost" = {
+          extraConfig = ''
+            error_page 404 /index.html;
+          '';
+          listenAddresses = [
+            "127.0.0.1"
+            "[::1]"
+          ];
+          locations = {
+            "/" = {
+              root = "${haskellSites}/jobfinder/src/landing/build/prod";
+              # root = "${haskellSites}/jobfinder/src/landing/dist-newstyle/build/javascript-ghcjs/ghc-9.12.2/ui-0.2.0.0/x/ui/build/ui/ui.jsexe";
+              proxyWebsockets = true;
+            };
+          };
+        };
+        "dev.dashboard.jobfinder.jolharg.com" = {
+          # http3 = true;
+          forceSSL = true;
+          # enableACME = true;
+          useACMEHost = "${hostname}.${if isDesktop then "home." else ""}${domain}"; # security.acme.certs
+          serverAliases = [];
+          # htaccess?
+          extraConfig = ''
+            error_page 404 /index.html;
+          '';
+          listenAddresses = [
+            "127.0.0.1"
+            "[::1]"
+            "[${localIPv6}]"
+            # "[${globalIPv6}]"
+            "[::]"
+          ];
+          locations = {
+            "/" = {
               root = "${haskellSites}/jobfinder/src/ui/build/dev";
               # root = "${haskellSites}/jobfinder/src/ui/dist-newstyle/build/javascript-ghcjs/ghc-9.12.2/ui-0.2.0.0/x/ui-dev/build/ui-dev/ui-dev.jsexe";
               proxyWebsockets = true;
@@ -899,7 +938,7 @@ in {
             };
           };
         };
-        "dev.jobfinder.jolharg.localhost" = {
+        "dev.dashboard.jobfinder.jolharg.localhost" = {
           extraConfig = ''
             error_page 404 /index.html;
           '';
@@ -918,7 +957,7 @@ in {
             };
           };
         };
-        "jobfinder.jolharg.com" = {
+        "dashboard.jobfinder.jolharg.com" = {
           # http3 = true;
           forceSSL = true;
           # enableACME = true;
@@ -946,7 +985,7 @@ in {
             };
           };
         };
-        "jobfinder.jolharg.localhost" = {
+        "dashboard.jobfinder.jolharg.localhost" = {
           extraConfig = ''
             error_page 404 /index.html;
           '';
@@ -2343,9 +2382,9 @@ in {
 
     pipewire = if isDesktop then {
       enable = true;
-      jack = {
-        enable = true;
-      };
+      # jack = { # Use the `pw-jack` wrapper from `pipewire.jack` where necessary instead.
+      #   enable = true;
+      # };
       alsa = {
         enable = true;
         support32Bit = true;
@@ -2408,7 +2447,16 @@ in {
     #   # '';
     # };
 
-    printing.enable = isDesktop;
+    printing = {
+      enable = isDesktop;
+      drivers = with pkgs; [
+        cnijfilter2
+        cups-filters
+        cups-browsed
+      ];
+    };
+
+    ipp-usb.enable = isDesktop;
 
     # openssh = {
     #   enable = true;
@@ -2457,37 +2505,40 @@ in {
       };
     };
 
-    xrdp = {
-      enable = true;
-      defaultWindowManager = "startplasma-x11";
-      sslKey = "/var/lib/acme/${hostname}.home.${domain}/key.pem";
-      sslCert = "/var/lib/acme/${hostname}.home.${domain}/cert.pem";
-      audio = {
-        enable = true;
-      };
-      extraConfDirCommands = ''
-        
-      '';
-    };
+    # xrdp = {
+    #   enable = true;
+    #   defaultWindowManager = "startplasma-x11";
+    #   sslKey = "/var/lib/acme/${hostname}.home.${domain}/key.pem";
+    #   sslCert = "/var/lib/acme/${hostname}.home.${domain}/cert.pem";
+    #   audio = {
+    #     enable = true;
+    #   };
+    #   extraConfDirCommands = ''
+    #     
+    #   '';
+    # };
 
     avahi = if isDesktop then { # dbus_bus_request_name(): Request to own name refused by policy
       enable = true;
       # wideArea = true; # CVE-2024-52615
-      ipv6 = true;
       nssmdns4 = true;
       nssmdns6 = true;
       # domainName = domain
       # domainName = "local";
       # domainName = "home.arpa";
       openFirewall = true;
-      publish = {
-        enable = true;
-        # browseDomains = [ domain ];
-        hinfo = true;
-        domain = true;
-        # addresses = true;
-        userServices = true;
-        workstation = true;
+      settings = {
+        publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
+          publish-domain = true;
+          publish-workstation = true;
+          publish-hinfo = true;
+        };
+        server = {
+          use-ipv6 = true;
+        };
       };
     } else {};
 
@@ -2497,33 +2548,34 @@ in {
 
     # mozillavpn.enable = isDesktop;
 
-    joycond.enable = isDesktop;
+    # joycond.enable = isDesktop;
 
-    syslogd.enableNetworkInput = true;
+    # syslogd.enableNetworkInput = true;
 
-    syslog-ng = let
-      discordSyslogEndpoint = builtins.readFile "${privateDir}/discord/endpoints/syslog";
-    in {
+    syslog-ng = # let
+      # discordSyslogEndpoint = builtins.readFile "${privateDir}/discord/endpoints/syslog";
+    # in
+    {
       enable = true;
-      extraConfig = ''
-        source s_net {
-          tcp(port(514) flags(syslog-protocol));
-        };
-        destination d_http {
-            http(
-                url("${discordSyslogEndpoint}")
-                method("POST")
-                user-agent("syslog-ng User Agent")
-                headers("Content-Type: application/json")
-                body('{"username": "test", "content": "''${ISODATE} ''${MESSAGE}"}')
-            );
-        };
+      # extraConfig = ''
+      #   source s_net {
+      #     tcp(port(514) flags(syslog-protocol));
+      #   };
+      #   destination d_http {
+      #       http(
+      #           url("${discordSyslogEndpoint}")
+      #           method("POST")
+      #           user-agent("syslog-ng User Agent")
+      #           headers("Content-Type: application/json")
+      #           body('{"username": "test", "content": "''${ISODATE} ''${MESSAGE}"}')
+      #       );
+      #   };
 
-        log {
-            source(s_net);
-            destination(d_http);
-        };
-      '';
+      #   log {
+      #       source(s_net);
+      #       destination(d_http);
+      #   };
+      # '';
     };
 
     # journald.forwardToSyslog = true;
@@ -2548,6 +2600,25 @@ in {
     #     settings = {
     #     };
     #   };
+    # };
+    # nextjs-ollama-llm-ui = {
+    #   enable = true;
+    #   port = 3616;
+    # };
+
+    # ollama = {
+    #   enable = true;
+    #   loadModels = [
+    #     # "hillhand/comma-v0.1-2t" # outputs entire conversations that are garbage # https://ollama.com/hillhand/comma-v0.1-2t
+    #     # "deepseek-v3.1" # could not find sources
+    #     # "glm-5.2" # could not find appropriate sources
+    #     # "olmo-3.1" # super duper slow as to be useless, guess my 4070 isn't enough for it huh
+    #     # 2. RedPajama by Together.ai (and the Open Instruct initiative)
+    #     # 3. BLOOM by BigScience
+    #     # GPT-Neo and GPT-J by EleutherAI
+    #     # "tulu3" # turns out, no
+    #   ];
+    #   syncModels = true;
     # };
   };
 }
