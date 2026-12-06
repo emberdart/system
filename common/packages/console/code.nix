@@ -21,7 +21,7 @@ with pkgs; [
     vim # plugins?
     # xcodebuild
 ] ++ (if builtins.currentSystem == "x86_64-linux" then [
-    adbfs-rootless
+    # adbfs-rootless # removed, as it depends on fuse2
 ] else [
    # pkgs-x86_64.adbfs-rootless
 ])
