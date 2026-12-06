@@ -13,7 +13,7 @@ with pkgs; [
     irssi
     mailutils
     net-tools
-    nixops_unstable_full
+    # nixops_unstable_full # unable to build vbox stuff dunno why
     openvpn
     # postgrest
     # protonvpn-cli
