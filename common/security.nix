@@ -19,9 +19,6 @@
           extraDomainNames = [
             # these need to be real and pointing here, they can't be "just in case"
             # "nextcloud.${domain}"
-            # "roqqett.${domain}"
-            # "roqqett.home.${domain}"
-            # "roq-wp.${domain}"
             "dev.${domain}"
             "dev.jolharg.com"
             "dev.blog.jolharg.com"
@@ -33,6 +30,8 @@
             "api.dev.jobfinder.jolharg.com"
             "jobfinder.jolharg.com"
             "api.jobfinder.jolharg.com"
+            "dashboard.jobfinder.jolharg.com"
+            "dev.dashboard.jobfinder.jolharg.com"
             # "news.${domain}"
             # "grocy.${domain}"
             "degenerate.tsumikimikan.com"
@@ -53,6 +52,20 @@
     };
 
     pam = {
+      loginLimits = [
+        {
+          domain = "*";
+          type = "hard";
+          item = "memlock";
+          value = 131072;
+        }
+        {
+          domain = "*";
+          type = "soft";
+          item = "memlock";
+          value = 65536;
+        }
+      ];
       services = {
         # be explicit in case we want to turn it off
         gnupg = {
