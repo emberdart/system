@@ -7,7 +7,7 @@ let pkgs-x86_64 = import <nixos> {
     };
 in
 with pkgs; [
-    clementine
+    clementine # not in musl
     # clementineUnfree # needs building?
     #ffmpeg-full #insecure for now
     # kaffeine # it deed
