@@ -16,6 +16,7 @@ import ./astronomy.nix pkgs
     ++ import ./health.nix pkgs
     ++ import ./kde.nix pkgs
     ++ import ./media-playing.nix pkgs
+    ++ import ./mapping.nix pkgs
     ++ import ./media-ripping.nix pkgs
     ++ import ./networking.nix pkgs
     ++ import ./office.nix pkgs
