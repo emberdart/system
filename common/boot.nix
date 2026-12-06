@@ -40,7 +40,9 @@
       options mt7921e disable_aspm=1
     '';
 
-    initrd.systemd.enable = true;
+    kexec = {
+      enable = true;
+    };
 
     # no longer needs preinstalling
     lanzaboote = {
@@ -60,7 +62,7 @@
           7
         ];
       };
-      configurationLimit = 8;
+      configurationLimit = 4;
     };
 
     loader.systemd-boot.enable = lib.mkForce false;
@@ -143,8 +145,8 @@
         "riscv64-linux" # even more mwuhahahaha
         # "x86_64-linux" # duplication is pointless...
         "x86_64-windows" # who's that :p
-        "wasm32-wasi"
-        "wasm64-wasi"
+        "wasm32-wasip1" # wasip1 came in under 26.11
+        "wasm64-wasip1" # wasip1 came in under 26.11
       ];
     };
   };
