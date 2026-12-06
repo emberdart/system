@@ -5,6 +5,7 @@ let pkgs-x86_64 = import <nixos> {
             allowUnfree = true;
         };
     };
+    pkgsUnstable = import <unstable> {};
     # pkgsIllDefinedFreeDVPre = import (builtins.fetchTarball 
     #     "https://github.com/illdefined/nixpkgs/archive/refs/heads/freedv-pre.tar.gz"
     # ) {};
@@ -20,9 +21,9 @@ with pkgs; [
     freedv
     # pkgsIllDefinedFreeDVPre.freedv_pre
     # gnss-sdr
-    # gnuradio # thrift-0.20.0 not supported for interpreter python3.12
+    gnuradio # thrift-0.20.0 not supported for interpreter python3.12
     # gpredict # can't build goocanvas
-    # gqrx # python3.11-scipy-1.16.0.drv' failed with exit code 1
+    gqrx # python3.11-scipy-1.16.0.drv' failed with exit code 1
     # guglielmo
     hackrf
     # inspectrum # 1 dependencies of derivation '/nix/store/k5r8bpbplh1kl5ffc3qcvzi955l81191-inspectrum-0.3.1.drv' failed to build
@@ -32,12 +33,13 @@ with pkgs; [
     # quisk # build failure but why build
     # tqsl # openssl too old now
     # rtlsdr
-    # sdrangel # has to be built now for some reason # fails to build
-    soapyhackrf
-    soapysdr-with-plugins
+    pkgsUnstable.sdrangel
+    # sdrangel
+    # soapyhackrf # uhd failed to build
+    # soapysdr-with-plugins
     tqsl
     wsjtx
-    xlog
+    # xlog # gtk2 will be removed because because its final release 2.24.33 happened in December 2020.
 ] ++ (if builtins.currentSystem == "x86_64-linux" then [
     flrig
     # soapysdrplay
