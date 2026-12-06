@@ -27,14 +27,14 @@ in {
     networkmanager = {
       enable = true;
       plugins = with pkgs; [
-        networkmanager-fortisslvpn
+        # networkmanager-fortisslvpn # insecure
         networkmanager-iodine
         networkmanager-l2tp
         networkmanager-openconnect
         networkmanager-openvpn
-        networkmanager-sstp
+        # networkmanager-sstp # insecure
         networkmanager-strongswan
-        networkmanager-vpnc
+        # networkmanager-vpnc # insecure
       ];
       # packages =
       #    dns = "
@@ -236,8 +236,8 @@ in {
         # export IP= # globalipv6
         # export NET6=$(/run/current-system/sw/bin/route -n6 | grep "/64" | grep ^2 | cut -d ' ' -f 1)
         export AMPR_IP4=44.63.0.51/32
-        export BCAST4=192.168.1.255
-        export GATEWAY4=192.168.1.1 # or 10.0.0.1
+        export BCAST4=192.168.0.255
+        export GATEWAY4=192.168.0.1 # or 10.0.0.1
         export NET4=192.168.0.0/23
         export NET6=fd6c:5095:66e8::/56
         ''
@@ -275,6 +275,8 @@ in {
         "api.dev.jobfinder.jolharg.com"
         "jobfinder.jolharg.com"
         "api.jobfinder.jolharg.com"
+        "dashboard.jobfinder.jolharg.com"
+        "dev.dashboard.jobfinder.jolharg.com"
         "news.${domain}"
         "grocy.${domain}"
         "degenerate.tsumikimikan.com"
@@ -293,6 +295,8 @@ in {
         "api.dev.jobfinder.jolharg.com"
         "jobfinder.jolharg.com"
         "api.jobfinder.jolharg.com"
+        "dashboard.jobfinder.jolharg.com"
+        "api.dashboard.jobfinder.jolharg.com"
         "news.${domain}"
         "grocy.${domain}"
         "degenerate.tsumikimikan.com"
