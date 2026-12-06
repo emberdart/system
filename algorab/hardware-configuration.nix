@@ -66,10 +66,6 @@ in {
 
   boot = {
     initrd = {
-      systemd = {
-        enable = true; # default? but too big!
-      };
-      verbose = false;
       availableKernelModules = [ "xhci_pci" "nvme" "usbhid" "uas" "sd_mod" "aesni_intel" "cryptd" ];
       kernelModules = [ ];
       luks = {
@@ -137,7 +133,7 @@ in {
     "/" = {
       device = "/dev/mapper/cryptroot";
       fsType = "ext4";
-      options = [ "noatime" ];
+      options = [ "noatime" "commit=60" ];
     };
 
     "/efi" = {
@@ -190,14 +186,75 @@ in {
     # https://github.com/NVIDIA/open-gpu-kernel-modules#compatible-gpus 
     # Only available from driver 515.43.04+
     # Currently alpha-quality/buggy, so false is currently the recommended setting.
-    open = true;
+    open = false;
 
     # Enable the Nvidia settings menu,
     # accessible via `nvidia-settings`.
     nvidiaSettings = true;
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+    # 595.71.05-7.3:
+    # nvidia/os-interface.c: In function 'os_get_current_process_name':
+    # nvidia/os-interface.c:764:5: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
+    #   764 |     strncpy(buf, current->comm, len - 1);
+    #       |     ^~~~~~~
+    
+    # package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+    # as of 2026-10-19 the default does not work either
+
+    # In file included from nvidia/nv-bpmp.c:27:
+    # ././common/inc/nv-linux.h:1730:10: fatal error: linux/of_gpio.h: No such file or directory
+    # 1730 | #include <linux/of_gpio.h>
+    # 595.45
+    # package = config.boot.kernelPackages.nvidiaPackages.beta;
+
+    # https://github.com/NixOS/nixpkgs/issues/554125
+    # huh 575.71.05 is super old wat
+
+    # 615.78.08
+
+    # latest stable
+
+    # nvidia/os-interface.c:2820:48: error: passing argument 1 of 'dmem_cgroup_register_region' makes pointer from integer without a cast [-Wint-conversion]
+    # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    #   version = "595.104.02";
+    #   sha256_64bit = "sha256-5CHCAuTHn1jDx/MWG75xRU67PYiTb4ggWg4yfNBMWco=";
+    #   sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
+    #   openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
+    #   settingsSha256 = "sha256-4Kxro6tvI5aX4nu2RspgyBsW+Jq3/VYjSAS5UGdzTCU=";
+    #   persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+    # };
+
+
+    # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    #   version = "610.57.04";
+    #   sha256_64bit = "sha256-suk1xmuDuwDAyFe8jg7g/VLekoa0DJzB7sKafOfrEW0=";
+    #   sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
+    #   openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
+    #   settingsSha256 = "sha256-ZEMo8I8Zc2Tq6RVDNYpAH+f094dUaZiBqO+5f6lIjRI=";
+    #   persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+    # };
+
+    # known to work with linux 7.3+
+    # package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    #   version = "615.78.08";
+    #   sha256_64bit = "sha256-Pj9t3cLudnoIGFMAr3vjyyhuznZpjS3eNSRZl4LQf/4=";
+    #   sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
+    #   openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
+    #   settingsSha256 = "sha256-inDRpG02sdDgHmlqgu/DsgK8OFdOt1fZIYyXdhlGC/c=";
+    #   persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+    # };
+
+    package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+      version = "620.73.04";
+      sha256_64bit = "sha256-tfLi1dqENbMlOTBAFbib9+si/grsjNaQW3puip+bjxs=";
+      sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
+      openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
+      settingsSha256 = "sha256-Wrv0F7Eo9X/0Xv5DclI9aIe3FcRtbu9okQJuWBjL8es=";
+      persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+    };
 
     prime = {
       intelBusId = "PCI:0:2:0";
