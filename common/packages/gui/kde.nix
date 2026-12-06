@@ -38,12 +38,12 @@ pkgs:
     juk
     kaccounts-integration
     kaccounts-providers
-    kalarm
+    # kalarm # not in use and failed once
     kalgebra
-    kalm
+    # kalm # never use it
     kalzium
     # kamoso # BROKEN
-    kapman
+    # kapman # never use it
     kasts
     katomic
     # kauth # ???
@@ -68,7 +68,7 @@ pkgs:
     # kgpg # dupe
     kgraphviewer
     khangman
-    khealthcertificate
+    khealthcertificate # ???
     kidletime
     # kig # BROKEN
     kigo
@@ -133,11 +133,11 @@ pkgs:
     # plasma-pass
     # ``plasma-thunderbolt
     # plasma-vault # fails
-    plasmatube
+    # plasmatube # i never use it
     plymouth-kcm
     phonon
     # phonon-backend-gstreamer
-    # 
+    (skanpage.override { tesseractLanguages = [ "eng" ]; })
     # step # no longer builds
     sweeper
     tokodon
