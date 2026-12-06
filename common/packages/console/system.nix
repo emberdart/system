@@ -21,15 +21,16 @@ with pkgs; [
     enhanced-ctorrent
     exfat
     exfatprogs
+    f3
     file
-    f3 # doesn't compile due to libudev.h missing
-    glances
+    flashrom
+    # glances # insecure python-jose
     gptfdisk
     hdparm
     hidapi
     # htop # dealt with
     inetutils
-    jmtpfs
+    # jmtpfs # unmaintained
     jnettop
     kexec-tools
     # linux_logo # *** buffer overflow detected ***: terminated
@@ -37,6 +38,7 @@ with pkgs; [
     lshw
     lsof
     mesa-demos
+    mlocate
     mono
     # multibootusb # broken GUI, also broken
     ncdu
@@ -44,12 +46,13 @@ with pkgs; [
     nix-index
     nixfmt
     ntfs3g
-    obexfs
+    # obexfs # unmaintained
     obexftp
     ooniprobe-cli
     # opencorsairlink
     p7zip
     pciutils
+    plocate
     power-profiles-daemon
     powertop # the actual package not the auto tuner
     pv
