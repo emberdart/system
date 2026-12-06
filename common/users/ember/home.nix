@@ -1,9 +1,7 @@
 { pkgs, username, homeDirectory, isDesktop, ... }:
 with pkgs.lib;
 let telnetServers = import ../../servers/telnet.nix;
-  nixowos = import (builtins.fetchGit {
-    url = "https://github.com/yunfachi/nixowos";
-  });
+  nixowos = "${builtins.fetchGit { url = "https://github.com/yunfachi/nixowos"; }}/home-manager";
 in {
   home-manager.users."${username}" = {
     # man home-configuration.nix
@@ -11,7 +9,7 @@ in {
     # paths it should manage.
 
     imports = [
-        nixowos.homeModules.default
+        nixowos
     ];
     nixowos.enable = true;
     home = {
@@ -100,8 +98,8 @@ in {
         "nixpkgs/config.nix".source = ./nixpkgs-config.nix;
         # is this necessary? probably if user only
         "nix/nix.conf".text = ''
-          substituters = https://cache.nixos.org https://nixpkgs-update-cache.nix-community.org https://winapps.cachix.org/ https://nix-community.cachix.org https://nixcache.reflex-frp.org https://miso-haskell.cachix.org https://nixcache.webghc.org https://cache.iog.io https://static-haskell-nix.cachix.org # https://dandart.cachix.org # https://cache.jolharg.com
-          trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= winapps.cachix.org-1:HI82jWrXZsQRar/PChgIx1unmuEsiQMQq+zt05CD36g= nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ryantrinkle.com-1:JJiAKaRv9mWgpVAz8dwewnZe0AzzEAzPkagE9SP5NWI= miso-haskell.cachix.org-1:6N2DooyFlZOHUfJtAx1Q09H0P5XXYzoxxQYiwn6W1e8= hydra.webghc.org-1:knW30Yb8EXYxmUZKEl0Vc6t2BDjAUQ5kfC1BKJ9qEG8= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= static-haskell-nix.cachix.org-1:Q17HawmAwaM1/BfIxaEDKAxwTOyRVhPG5Ji9K3+FvUU= # dandart.cachix.org-1:k7r2DOpcXOY6Hx+qXMrtYjzCt0XH5tmfJHL/faJ088I= # cache.jolharg.com:JSK2oHzlOOULEJXAM1sKG7+WvB3bZkO9DtlyljmjfH4=
+          substituters = https://cache.nixos.org https://winapps.cachix.org/ https://nix-community.cachix.org https://nixcache.reflex-frp.org https://miso-haskell.cachix.org https://cache.iog.io https://static-haskell-nix.cachix.org # https://dandart.cachix.org # https://nixcache.webghc.org https://cache.jolharg.com https://nixpkgs-update-cache.nix-community.org
+          trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= winapps.cachix.org-1:HI82jWrXZsQRar/PChgIx1unmuEsiQMQq+zt05CD36g= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ryantrinkle.com-1:JJiAKaRv9mWgpVAz8dwewnZe0AzzEAzPkagE9SP5NWI= miso-haskell.cachix.org-1:6N2DooyFlZOHUfJtAx1Q09H0P5XXYzoxxQYiwn6W1e8= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= static-haskell-nix.cachix.org-1:Q17HawmAwaM1/BfIxaEDKAxwTOyRVhPG5Ji9K3+FvUU= # hydra.webghc.org-1:knW30Yb8EXYxmUZKEl0Vc6t2BDjAUQ5kfC1BKJ9qEG8= dandart.cachix.org-1:k7r2DOpcXOY6Hx+qXMrtYjzCt0XH5tmfJHL/faJ088I= # cache.jolharg.com:JSK2oHzlOOULEJXAM1sKG7+WvB3bZkO9DtlyljmjfH4= nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
           experimental-features = flakes nix-command
         '';
         # Disable search indexing
@@ -163,7 +161,11 @@ in {
             user = "dandart";
           };
           rpi = {
-            hostname = "192.168.1.82";
+            hostname = "192.168.0.29";
+          };
+          zhang = {
+            hostname = "zhang.jolharg.com";
+            user = "root";
           };
         };
       };
@@ -617,17 +619,17 @@ in {
       enableSshSupport = true;
     };
 
-    services.wpaperd = {
-      enable = true;
-      settings = {
-        default = {
-          path = builtins.fetchurl "https://cdn.donmai.us/original/63/6f/__zero_two_and_hiro_darling_in_the_franxx__636f66c442802a72d18a8f0157d69712.jpg";
-          duration = "10m";
-          sorting = "random";
-          mode = "fit";
-        };
-      };
-    };
+    # services.wpaperd = {
+    #   enable = true;
+    #   settings = {
+    #     default = {
+    #       path = builtins.fetchurl "https://cdn.donmai.us/original/63/6f/__zero_two_and_hiro_darling_in_the_franxx__636f66c442802a72d18a8f0157d69712.jpg";
+    #       duration = "10m";
+    #       sorting = "random";
+    #       mode = "fit";
+    #     };
+    #   };
+    # };
 
     # services.code-server.enable = true;
 
@@ -660,7 +662,7 @@ in {
     #    haskellPackages.xmonad-contrib
     #    haskellPackages.monad-logger
     #  ];
-    #  haskellPackages = pkgs.haskell.packages.ghc914;
+    #  haskellPackages = pkgs.haskell.packages.ghc9142;
     #};
 
     #xsession.windowManager.command =
