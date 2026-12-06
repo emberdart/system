@@ -27,15 +27,19 @@ with pkgs; [
     # # alephone-rubicon-x # python3.13-click-7.1.2.drv' failed with exit code 1 -  ERROR Backend 'setuptools.build_meta:__legacy__' is not available.
     # alephone-yuge
     # alienarena # no desktop icon # segfaults
+    amethyst-mod-manager
     # haskellPackages.armada # marked broken
-    # armagetronad # no desktop icon # failed with exit code 141
+    armagetronad # no desktop icon # failed with exit code 141
+    atlauncher
+    # badlion-client # discontinued
     # barrage # arcadey
     # bloodspilot-client # dies
     # bloodspilot-server # dies
     # brutalmaze # python3.13-palace-0.2.5 - cython-0.29.37.1 not supported for interpreter python3.13
     chromium-bsu
+    comet-gog_heroic
     crossfire-arch
-    crossfire-client
+    # crossfire-client # removed as it depended on the deprecated GTK2 engine.
     crossfire-gridarta
     crossfire-jxclient
     crossfire-maps
@@ -49,9 +53,11 @@ with pkgs; [
     endless-sky
     # extremetuxracer
     # exult # requires extra game data
+    factorio-demo
     # fceux-qt6 # no longer builds
+    # fgqcanvas
     flare # interesting top down rpg with lowish res
-    # flightgear # big and takes a while to compile
+    # flightgear # big and takes a while to compile, not easy to use
     flight-of-the-amazon-queen
     # fltrator # all you do is die
     # freedroid # meh
@@ -61,10 +67,15 @@ with pkgs; [
     # galaxis # tui it's just battleships
     # gamehub # libsoup 2 is too vulnerable
     # garden-of-coloured-lights # much muchly
+    gogdl
     gnuchess
     # golly # now broken?
+    heroic
     hhexen
+    hmcl
+    humblebundle-downloader
     ioquake3
+    itch
     # katawa-shoujo-re-engineered # renpy: future-1.0.0 not supported for interpreter python3.13
     krabby
     lbreakout2
@@ -73,6 +84,8 @@ with pkgs; [
     # liberation-circuit # no desktop icon # wat
     lincity
     # ltris
+    lunar-client
+    lutris
     # maelstrom # just asteroids
     # manaplus # build
         # utils/dumplibs.cpp: In function 'void dumpLibs()':
@@ -80,7 +93,7 @@ with pkgs; [
         # 143 |     const char * const *xmlVersion = __xmlParserVersion();
         # builder for '/nix/store/01b4z7gas8acp7shn5ilwsz6gkbsdr4k-manaplus-2.1.3.17-unstable-2024-08-15.drv' failed with exit code 2
     # mars # nonsense
-    # megaglest # more like meh-a-glest
+    megaglest # more like meh-a-glest
     # mgba
     # minigalaxy # GOG client
     # mupen64plus # no desktop icon
@@ -101,6 +114,7 @@ with pkgs; [
     # pioneer # mehh
     # planetary_annihilation # This file has to be downloaded manually via nix-prefetch-url. TODO find it
     # powermanga # silly
+    prismlauncher
     protonup-qt # for luxtorpeda
     # quakespasm # no desktop icon
     # qwbfsmanager # TODO REQUEST
@@ -111,17 +125,17 @@ with pkgs; [
     rocksndiamonds
     # rpg-cli # eh
     rrootage # very silly
-    sauerbraten # split into console/gui? # fails to build in sdl2-compat
+    # sauerbraten # split into console/gui? # fails to build in sdl2-compat # no good in latest gcc?
     # snes9x-gtk # has to compile now?
     # snis # depends on assets
     # snis-assets # loads of hash mismatches
     sopwith # hehehe
     space-cadet-pinball
-    space-station-14-launcher
     # starsector # needs a code
     # haskellPackages.SpaceInvaders # marked as broken
     # haskellPackages.starrover2 # haskell98 is broken
     # speed_dreams # no desktop icon # keeps compiling
+    ss14-launcher
     stardust
     stockfish
     # stuntrally # BIG
@@ -173,7 +187,8 @@ with pkgs; [
     # xgalagapp # small invaderslike
     xonotic
     # xpilot-ng # loads of errors
-    yquake2
+    # yquake # nonexistent?
+    # zeroad # removed, as it depended on a long end-of-life SpiderMonkey - todo find pkg
     # zeroadPackages.zeroad-unwrapped # segfaults
     # zeroadPackages.zeroad-data
     # zsnes
