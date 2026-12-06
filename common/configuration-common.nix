@@ -3,10 +3,10 @@
 { config, pkgs, lib, hostname, homeDirectory, ... }:
 let
   home-manager = builtins.fetchTarball {
-    url = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+    url = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
   };
   lanzaboote = import (builtins.fetchTarball {
-    url = "https://github.com/nix-community/lanzaboote/archive/refs/tags/v1.1.0.tar.gz";
+    url = "https://github.com/nix-community/lanzaboote/archive/refs/tags/v1.2.0.tar.gz";
   }) {};
 
 in {
