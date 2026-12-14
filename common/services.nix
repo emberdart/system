@@ -46,6 +46,21 @@ in {
     #   plugins = plugins: with plugins; [ themeify stlviewer ];
     # };
 
+    # quake3-server = {
+    #   enable = true;
+    #   baseq3 = /nix/store/swi9ahg4f3lmc2y46v06fahmzqnm90pq-baseq3;
+    #   settings = {
+    #     rconPassword = "rocking";
+    #     sv_hostname = "Ember's Rocking Server";
+    #   };
+    #   extraConfig = ''
+    #     set d1 "map q3dm7 ; set nextmap vstr d2"
+    #     set d2 "map q3dm1 ; set nextmap vstr d1"
+    #     vstr d1
+    #   '';
+    #   openFirewall = true;
+    # };
+
     locate = {
       enable = true;
       pruneNames = [ ".bzr" ".cache" ".git" ".hg" ".svn" ];
