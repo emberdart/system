@@ -24,7 +24,7 @@ _:
         "https://nixcache.reflex-frp.org"
         "https://miso-haskell.cachix.org"
         # "https://nixcache.webghc.org"
-        "https://cache.iog.io"
+        # "https://cache.iog.io"
         "https://static-haskell-nix.cachix.org"
       ];
 

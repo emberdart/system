@@ -98,7 +98,7 @@ in {
         "nixpkgs/config.nix".source = ./nixpkgs-config.nix;
         # is this necessary? probably if user only
         "nix/nix.conf".text = ''
-          substituters = https://cache.nixos.org https://winapps.cachix.org/ https://nix-community.cachix.org https://nixcache.reflex-frp.org https://miso-haskell.cachix.org https://cache.iog.io https://static-haskell-nix.cachix.org # https://dandart.cachix.org # https://nixcache.webghc.org https://cache.jolharg.com https://nixpkgs-update-cache.nix-community.org
+          substituters = https://cache.nixos.org https://winapps.cachix.org/ https://nix-community.cachix.org https://nixcache.reflex-frp.org https://miso-haskell.cachix.org https://static-haskell-nix.cachix.org #  https://cache.iog.io https://dandart.cachix.org # https://nixcache.webghc.org https://cache.jolharg.com https://nixpkgs-update-cache.nix-community.org
           trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= winapps.cachix.org-1:HI82jWrXZsQRar/PChgIx1unmuEsiQMQq+zt05CD36g= nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= ryantrinkle.com-1:JJiAKaRv9mWgpVAz8dwewnZe0AzzEAzPkagE9SP5NWI= miso-haskell.cachix.org-1:6N2DooyFlZOHUfJtAx1Q09H0P5XXYzoxxQYiwn6W1e8= hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ= static-haskell-nix.cachix.org-1:Q17HawmAwaM1/BfIxaEDKAxwTOyRVhPG5Ji9K3+FvUU= # hydra.webghc.org-1:knW30Yb8EXYxmUZKEl0Vc6t2BDjAUQ5kfC1BKJ9qEG8= dandart.cachix.org-1:k7r2DOpcXOY6Hx+qXMrtYjzCt0XH5tmfJHL/faJ088I= # cache.jolharg.com:JSK2oHzlOOULEJXAM1sKG7+WvB3bZkO9DtlyljmjfH4= nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
           experimental-features = flakes nix-command
         '';
@@ -165,7 +165,7 @@ in {
           };
           zhang = {
             hostname = "zhang.jolharg.com";
-            user = "root";
+            # user = "root";
           };
         };
       };
