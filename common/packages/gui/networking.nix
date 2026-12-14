@@ -12,7 +12,7 @@ with pkgs; [
     etherape # failed to build goocanvas
     freerdp
     # mysql-workbench
-    nextcloud-client
+    # nextcloud-client # unsure why it doesn't build
     putty # no desktop icon
     # rdesktop # no gui without config # fails to build
     # newman
