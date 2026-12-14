@@ -1,3 +1,10 @@
+let myKeys = [
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAO09huN3wiCQuQHknlELL+lv9p9Bt3KMG4m4n+gHDjh dwd@glados"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEYM0/NBo6pFp+KuHqA5xLy/FHYInlbeL5Rz4SBAYEy root@scorpii"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILuyshOXnRBj0hoTuCjQDTt3eD7mpD0ZhWTmvLE3OO6i ember@algorab"
+  "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILHStdkxm+8oylI4Y3fzqKsbTHVSKB0aep2wSSddOt1L root@algorab"
+];
+in
 { pkgs, ... }: {
   imports = [
     ./hardware-configuration.nix
@@ -74,12 +81,27 @@
     tcpdump
     nmap
   ];
-  users.users.root.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAO09huN3wiCQuQHknlELL+lv9p9Bt3KMG4m4n+gHDjh dwd@glados"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKEYM0/NBo6pFp+KuHqA5xLy/FHYInlbeL5Rz4SBAYEy root@scorpii"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILuyshOXnRBj0hoTuCjQDTt3eD7mpD0ZhWTmvLE3OO6i ember@algorab"
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILHStdkxm+8oylI4Y3fzqKsbTHVSKB0aep2wSSddOt1L root@algorab"
-  ];
+
+  users = {
+    users = {
+      root = {
+        openssh.authorizedKeys.keys = myKeys;
+      };
+      ember = {
+        createHome = true;
+        # name = "Ember Dart";
+        description = "Ember Dart";
+        # initialHashedPassword = builtins.readFile "${privateDir}/users/${username}/hashed_password";
+        isNormalUser = true;
+        extraGroups = [
+          "wheel"
+        ];
+        openssh.authorizedKeys.keys = myKeys;
+        linger = true;
+        homeMode = "755";
+      };
+    };
+  };
   security.acme.acceptTerms = true;
   system.stateVersion = "23.11";
 }
