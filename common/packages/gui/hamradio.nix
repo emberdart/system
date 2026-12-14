@@ -21,7 +21,7 @@ with pkgs; [
     freedv
     # pkgsIllDefinedFreeDVPre.freedv_pre
     # gnss-sdr
-    gnuradio # thrift-0.20.0 not supported for interpreter python3.12
+    # gnuradio # thrift-0.20.0 not supported for interpreter python3.12 # can't build pyqtgraph
     # gpredict # can't build goocanvas
     gqrx # python3.11-scipy-1.16.0.drv' failed with exit code 1
     # guglielmo
