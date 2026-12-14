@@ -183,6 +183,8 @@ with pkgs; [
     # veloren # error[E0076]: SIMD vector's only field must be an array /build/veloren-0.16.0-vendor/vek-0.17.0/src/quaternion.rs:132:9
     # warsow # ehh... no desktop icon
     # worldofgoo # from steam already
+    wayvr
+    wivrn
     # xbill # configure: error: installation or configuration problem: C compiler cannot create executables.
     # xgalagapp # small invaderslike
     xonotic
