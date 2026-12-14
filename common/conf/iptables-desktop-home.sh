@@ -54,7 +54,11 @@ $IP4T -A INPUT -p tcp --dport 13209 -j ACCEPT
 $IP6T -A INPUT -p tcp --dport 13209 -j ACCEPT
 
 # Game server discovery?
-$IP4T -A INPUT -p udp -s $PRIVNET4_16 -d $BCAST4_ALL -m multiport --dport 13210:13224 # --sport 29312
+$IP4T -A INPUT -p udp -s $PRIVNET4_16 -d $BCAST4_ALL -m multiport --dport 13210:13224 -j ACCEPT # --sport 29312
+$IP4T -A INPUT -p udp -s $PRIVNET4_16 -d $BCAST4_ALL -m multiport --dport 27000:28000 -j ACCEPT # --sport 29312
+
+# every broadcast from local
+$IP4T -A INPUT -p udp -s $PRIVNET4_16 -d $BCAST4_ALL -j ACCEPT
 
 # Internal networks
 $IP4T -A INPUT -p tcp -s $PRIVNET4_12 -d $PRIVNET4_12 -j ACCEPT
