@@ -103,5 +103,64 @@ in
     };
   };
   security.acme.acceptTerms = true;
+
+  nix = {
+    # max-jobs = 64;
+
+    settings = {
+      trusted-users = [ "root" "ember" ];
+
+      system-features = [
+        "kvm"
+        "big-parallel"
+        "gccarch-native" # todo
+      ];
+
+      substituters = [
+        "https://cache.nixos.org"
+        "https://nix-community.cachix.org"
+        "https://nixcache.reflex-frp.org"
+        "https://miso-haskell.cachix.org"
+        "https://static-haskell-nix.cachix.org"
+      ];
+
+      trusted-public-keys = [
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+        "winapps.cachix.org-1:HI82jWrXZsQRar/PChgIx1unmuEsiQMQq+zt05CD36g="
+        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+        "ryantrinkle.com-1:JJiAKaRv9mWgpVAz8dwewnZe0AzzEAzPkagE9SP5NWI="
+        "miso-haskell.cachix.org-1:6N2DooyFlZOHUfJtAx1Q09H0P5XXYzoxxQYiwn6W1e8="
+        "hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ="
+        "static-haskell-nix.cachix.org-1:Q17HawmAwaM1/BfIxaEDKAxwTOyRVhPG5Ji9K3+FvUU="
+      ];
+
+      experimental-features = [
+        "auto-allocate-uids"
+        "ca-derivations"
+        "cgroups"
+        "flakes"
+        "nix-command"
+      ];
+
+      auto-optimise-store = true;
+    };
+
+    gc = {
+      automatic = true; # true
+      options = "-d";
+      dates = "weekly"; # "03:15"
+      persistent = true; # like anacron
+    };
+
+    extraOptions = ''
+      keep-outputs = false
+      keep-derivations = false
+    '';
+    
+    optimise = {
+      automatic = true;
+    };
+  };
+
   system.stateVersion = "23.11";
 }
