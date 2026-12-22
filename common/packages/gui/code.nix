@@ -7,6 +7,7 @@ let pkgs-x86_64 = import <nixos> {
     };
 in
 with pkgs; [
+    arduino-ide
     bluefish
     cool-retro-term
     # android-tools # build failure at fipsmodule
