@@ -70,6 +70,7 @@ with pkgs; [
     gogdl
     gnuchess
     # golly # now broken?
+    gzdoom
     heroic
     hhexen
     hmcl
@@ -102,7 +103,7 @@ with pkgs; [
     neverball
     newtonwars
     nexuiz # no desktop icon # BIG
-    # openarena # no desktop icon # BIG # fails to build - https://github.com/OpenArena/engine/issues/94 https://github.com/NixOS/nixpkgs/issues/370954
+    openarena # no desktop icon # BIG # fails to build - https://github.com/OpenArena/engine/issues/94 https://github.com/NixOS/nixpkgs/issues/370954
     opendungeons # wtf
     openmw
     openxcom
@@ -116,7 +117,7 @@ with pkgs; [
     # powermanga # silly
     prismlauncher
     protonup-qt # for luxtorpeda
-    # quakespasm # no desktop icon
+    quakespasm # no desktop icon
     # qwbfsmanager # TODO REQUEST
     # racer # nah it's top down and doesn't allow to change keybinds
     # rebels-in-the-sky # meh complex
@@ -178,6 +179,7 @@ with pkgs; [
     # urbanterror # BIG # weirdX
     uqm
     # ut1999 # archive too slow
+    uzdoom
     # vangers # doesn't read some stuff
     # vdrift # big build # unknown hostname svn.code.sf.net
     # veloren # error[E0076]: SIMD vector's only field must be an array /build/veloren-0.16.0-vendor/vek-0.17.0/src/quaternion.rs:132:9
@@ -189,7 +191,7 @@ with pkgs; [
     # xgalagapp # small invaderslike
     xonotic
     # xpilot-ng # loads of errors
-    # yquake # nonexistent?
+    yquake2 # 1?
     # zeroad # removed, as it depended on a long end-of-life SpiderMonkey - todo find pkg
     # zeroadPackages.zeroad-unwrapped # segfaults
     # zeroadPackages.zeroad-data
