@@ -7,6 +7,8 @@ let pkgs-x86_64 = import <nixos> {
     };
 in
 with pkgs; [
+    arduino
+    avrdude
     # platform-tools?
     python314Packages.android-backup
     # code-server # unneeded
