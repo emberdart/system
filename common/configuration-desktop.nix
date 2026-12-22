@@ -31,6 +31,24 @@
   #   hardware.nvidia.open = lib.mkForce true;
   # };
 
+  specialisation.nvidia_offload.configuration = {
+    hardware.nvidia.prime.offload.enable = lib.mkForce true;
+    hardware.nvidia.prime.offload.enableOffloadCmd = lib.mkForce true;
+    hardware.nvidia.prime.sync.enable = lib.mkForce false;
+    hardware.nvidia.powerManagement.finegrained = lib.mkForce false;
+    # services.displayManager.plasma-login-manager.wayland.enable = lib.mkForce false;
+    # services.displayManager.defaultSession = "plasmax11";
+  };
+
+  # specialisation.nvidia_sync.configuration = {
+  #   hardware.nvidia.prime.offload.enable = lib.mkForce false;
+  #   hardware.nvidia.prime.offload.enableOffloadCmd = lib.mkForce false;
+  #   hardware.nvidia.prime.sync.enable = lib.mkForce true;
+  #   hardware.nvidia.powerManagement.finegrained = lib.mkForce true;
+  #   # services.displayManager.plasma-login-manager.wayland.enable = lib.mkForce false;
+  #   # services.displayManager.defaultSession = "plasmax11";
+  # };
+
   # specialisation.musl.configuration = {
   #   nixpkgs.hostPlatform = {
   #     system = "x86_64-linux";
