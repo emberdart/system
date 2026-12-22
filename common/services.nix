@@ -291,11 +291,11 @@ in {
     };
 
     displayManager = if isDesktop then {
-      sddm = {
+      plasma-login-manager = {
         enable = true;
-        wayland = {
-          enable = true;
-        };
+        # wayland = {
+        #   enable = true;
+        # };
         #autoLogin = {
         #  relogin = true;
         #};
